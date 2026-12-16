@@ -1,0 +1,9 @@
+# Nix build outputs
+/result
+/result-*
+
+# Environment & credentials
+.env
+.env.*
+*.key
+*.pem

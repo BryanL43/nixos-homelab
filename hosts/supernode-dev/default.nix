@@ -37,6 +37,9 @@
   # Enable modern Nix commands & flake support.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Enable external binary compatibility.
+  programs.nix-ld.enable = true;
+
   # Create an administrative user with sudo privileges.
   users.users.admin = {
     isNormalUser = true;
