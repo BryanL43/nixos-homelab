@@ -1,9 +1,12 @@
 # Nix build outputs
-/result
-/result-*
+result
+result-*
 
 # Environment & credentials
 .env
 .env.*
 *.key
 *.pem
+
+# Agent configs
+AGENTS.md

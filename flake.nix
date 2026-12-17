@@ -13,7 +13,14 @@
     nixosConfigurations = {
       supernode-dev = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [ ./hosts/supernode-dev ];
+
+        specialArgs = {
+          nixPath = ./nix;
+        };
+
+        modules = [
+          ./nix/hosts/supernode-dev
+        ];
       };
     };
   };
