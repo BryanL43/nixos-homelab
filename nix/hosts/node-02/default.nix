@@ -14,7 +14,7 @@
   server.secureBoot.enable = true;
 
   # Host identity.
-  networking.hostName = "node-03";
+  networking.hostName = "node-02";
 
   # Configure the primary network uplink & enable DHCPv4 address allocation.
   server.networking = {
