@@ -3,7 +3,7 @@
     ./common.nix
     ./users.nix
     ./networking.nix
-    ./firewall.nix
+    ./secure-boot.nix
 
     ./development.nix
   ];

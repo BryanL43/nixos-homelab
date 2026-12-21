@@ -13,6 +13,24 @@ in
     };
 
     dhcp = lib.mkEnableOption "DHCPv4 on the management uplink";
+
+    addresses = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Static addresses in CIDR notation";
+    };
+
+    gateways = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Default gateways";
+    };
+
+    dns = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "DNS servers";
+    };
   };
 
   config = {
@@ -20,7 +38,14 @@ in
     networking = {
       networkmanager.enable = false;
       useDHCP = false;
+
+      # Enable nftables as the host firewall backend.
+      nftables.enable = true;
+      firewall.enable = true;
     };
+
+    # Enable systemd-resolved for DNS resolution & caching.
+    services.resolved.enable = true;
 
     # Manage network interfaces through systemd-networkd.
     systemd.network = {
@@ -31,6 +56,9 @@ in
         matchConfig.Name = cfg.interface;
         networkConfig.DHCP = if cfg.dhcp then "ipv4" else "no";
         dhcpV4Config.ClientIdentifier = "mac";
+        address = cfg.addresses;
+        gateway = cfg.gateways;
+        dns = cfg.dns;
       };
     };
   };
