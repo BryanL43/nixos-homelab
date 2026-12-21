@@ -1,4 +1,8 @@
 {
+  # Allow local password management through passwd.
+  users.mutableUsers = true;
+
+  # Define the administrator account.
   users.users.admin = {
     isNormalUser = true;
     description = "System Administrator";

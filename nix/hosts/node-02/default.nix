@@ -22,7 +22,7 @@
     dhcp = false;
     addresses = [ "192.168.10.12/24" ];
     gateways = [ "192.168.10.1" ];
-    dns = [ "192.168.10.1" ];
+    dns = [ "1.1.1.1" "9.9.9.9" ];
   };
 
   # Enable development environment features.
