@@ -28,6 +28,9 @@
   # Enable development environment features.
   server.development.enable = false;
 
+  # Enable Incus virtualization.
+  server.incus.enable = true;
+
   # Allocate an 8 GiB disk-backed swap file to supplement physical RAM.
   swapDevices = [{
     device = "/var/lib/swapfile";
