@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.server.incus;
@@ -9,6 +9,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # Install Incus CLI
+    environment.systemPackages = [
+      pkgs.incus
+    ];
+
     networking.firewall.interfaces.incusbr0 = {
       allowedTCPPorts = [ 53 ];
       allowedUDPPorts = [ 53 67 ];
