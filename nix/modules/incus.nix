@@ -9,9 +9,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # Install Incus CLI
+    # Install Incus migration utilities and virtual disk image tools.
     environment.systemPackages = [
       pkgs.incus
+      pkgs.qemu
     ];
 
     networking.firewall.interfaces.incusbr0 = {
